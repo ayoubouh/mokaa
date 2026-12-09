@@ -20,6 +20,7 @@
 <meta name="theme-color" content="#211D1A">
 <link rel="icon" href="logo.jpg" type="image/jpeg">
 <link rel="preload" as="image" href="logo.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="hero-espresso.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
@@ -79,9 +80,10 @@ html[lang=ar] nav a{font-size:17px}
 
 /* hero */
 .hero{position:relative;min-height:min(92vh,880px);display:grid;align-items:center;background:var(--char);overflow:hidden;margin-top:-68px;padding:120px 0 110px}
-.hero .ph{position:absolute;inset:0;background:url(hero.jpg) 50% 60%/cover;filter:sepia(.3) saturate(.85) brightness(.6);animation:kb 24s ease-out both}
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero:after{content:"";position:absolute;inset:0;background:rgba(33,29,26,.55)}
+.hero .ph{position:absolute;inset:0;overflow:hidden;background:url(hero-espresso.jpg) 50% 50%/cover;filter:sepia(.45) saturate(.95) brightness(.8);animation:fade 1.6s ease calc(var(--t0) + .1s) backwards,kb 36s ease-in-out infinite alternate}
+.hero .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}.hero .ph video.on{opacity:1}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.1)}}
+.hero:after{content:"";position:absolute;inset:0;background:rgba(33,29,26,.4)}.hero-txt{text-shadow:0 1px 20px rgba(33,29,26,.6)}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
 .hero-art{order:-1;display:grid;justify-items:center;gap:30px}
 .lgw{position:relative;width:min(82vw,440px)}.lgw:before{content:"";position:absolute;inset:-12px;border:1px solid var(--gold);z-index:-1;animation:fade .9s ease calc(var(--t0) + 1.2s) backwards}
@@ -110,7 +112,7 @@ html[lang=ar] nav a{font-size:17px}
 .cup{width:76px;height:57px;overflow:visible}.cup *{fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .cup .sm{stroke-opacity:.55;stroke-dasharray:34;animation:steam 5s ease-in-out infinite}.cup .sm:nth-of-type(2){animation-duration:6s;animation-delay:1.3s}.cup .sm:nth-of-type(3){animation-duration:5.4s;animation-delay:2.4s}
 @keyframes steam{0%{stroke-dashoffset:34;opacity:0;transform:translate(0,7px)}25%{opacity:1}60%{stroke-dashoffset:0;transform:translate(1.5px,-2px)}100%{stroke-dashoffset:-30;opacity:0;transform:translate(-1.5px,-9px)}}
-.paused .cup .sm,.paused .tilt,.paused .lid,.paused .lid:after,.paused .grain{animation-play-state:paused}
+.paused .hero .ph,.paused .cup .sm,.paused .tilt,.paused .lid,.paused .lid:after,.paused .grain{animation-play-state:paused}
 .om{display:block;width:64px;height:76px;margin-bottom:16px;border-radius:2px;position:relative;background:url(logo.jpg) -155.3px -32.9px/376.5px 250.8px no-repeat;box-shadow:0 0 0 1px rgba(243,235,221,.4)}
 .om .lid{top:31.5%;width:18.4%;height:15.4%}.om .l1{left:32.6%}.om .l2{left:67.6%}
 .grain{position:absolute;inset:-80px;z-index:1;pointer-events:none;opacity:.1;will-change:transform;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .88 0 0 0 0 .75 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite}
@@ -199,7 +201,8 @@ nav a{font-size:20px;padding:14px 0;border-bottom:1px solid rgba(243,235,221,.15
 </div></header>
 
 <main id="main">
-<div class="hero" id="top"><div class="ph" role="img" aria-label="A white cup of coffee with coffee beans splashing around it"></div><div class="grain" aria-hidden="true"></div>
+<div class="hero" id="top"><!-- Hero video: upload hero-espresso.webm + hero-espresso.mp4, then set data-video="hero-espresso" -->
+<div class="ph" role="img" aria-label="Fresh espresso flowing from a coffee machine into a glass" data-video=""></div><div class="grain" aria-hidden="true"></div>
 <div class="wrap">
   <div class="hero-art">
     <div class="lgw"><div class="lg" role="img" aria-label="MOKA A Marrakech"><img src="logo.jpg" width="800" height="533" alt="" fetchpriority="high" decoding="async"><i class="cv" style="left:42.500%;top:15.009%;width:14.750%;height:28.330%"></i><i class="cv" style="left:17.750%;top:42.402%;width:65.750%;height:21.388%"></i><i class="cv" style="left:20.875%;top:66.417%;width:58.125%;height:6.004%"></i><i class="cv" style="left:44.250%;top:74.672%;width:11.500%;height:10.507%"></i><div class="lr o" style="clip-path:inset(14.634% 42.500% 56.285% 42.250%)"><div class="tilt"><img class="in" src="logo.jpg" width="800" height="533" alt="" decoding="async"><i class="lid l1"></i><i class="lid l2"></i></div></div><div class="lr t" style="clip-path:inset(42.026% 16.250% 35.835% 17.500%)"><img class="in" src="logo.jpg" width="800" height="533" alt="" decoding="async"></div><div class="lr m" style="clip-path:inset(66.041% 20.750% 27.205% 20.625%)"><img class="in" src="logo.jpg" width="800" height="533" alt="" decoding="async"></div><div class="lr b" style="clip-path:inset(74.296% 44.000% 14.447% 44.000%)"><img class="in" src="logo.jpg" width="800" height="533" alt="" decoding="async"></div></div>
@@ -386,6 +389,13 @@ $$('.st').forEach((n,i)=>n.style.transitionDelay=(i%4)*.12+'s');
 })();
 
 /* pause hero animations when off-screen */
+(function(){var ph=$('.hero .ph'),b=ph&&ph.dataset.video;if(!b)return;var sd=navigator.connection&&navigator.connection.saveData;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||sd)return;
+var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.tabIndex=-1;v.poster='hero-espresso.jpg';
+v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+['webm','mp4'].forEach(function(e){var o=document.createElement('source');o.src=b+'.'+e;o.type='video/'+e;v.appendChild(o)});
+v.addEventListener('canplay',function(){v.play().then(function(){v.classList.add('on')}).catch(function(){})},{once:true});
+ph.appendChild(v);new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(ph)})();
 new IntersectionObserver(e=>document.body.classList.toggle('paused',!e[0].isIntersecting)).observe($('#top'));
 
 /* ----- initial language: saved choice, then browser, then English ----- */
